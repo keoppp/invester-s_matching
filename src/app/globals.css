@@ -1,26 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Zen+Antique&display=swap');
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f4f2ec;
+  --card: #fbfaf6;
+  --ruled: #e0ddd3;
+  --navy: #22304d;
+  --status-open: #9ca3af;
+  --status-tentative: #2d5b8a;
+  --status-confirmed: #c2342e;
+  --status-verified: #2e7d5b;
+  --status-alert: #b07d22;
+  --status-cancelled: #6b7280;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--navy);
+  background: var(--paper);
+}
+
+.font-mono-jp {
+  font-family: 'Roboto Mono', 'Noto Sans JP', monospace;
+}
+
+.font-heading {
+  font-family: 'Zen Antique', serif;
+}
+
+/* Hatched pattern for own_events (代表の予定) */
+.hatch-bg {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 4px,
+    rgba(176, 125, 34, 0.15) 4px,
+    rgba(176, 125, 34, 0.15) 6px
+  );
+  background-color: rgba(176, 125, 34, 0.05);
+  border-left: 3px solid var(--status-alert);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--ruled); border-radius: 3px; }
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--status-tentative);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
