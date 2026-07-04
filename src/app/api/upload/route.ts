@@ -71,5 +71,3 @@ export async function POST(request: NextRequest) {
 
   return NextResponse.json({ path: data.path });
 }
-
-export const config = { api: { bodyParser: false } };
